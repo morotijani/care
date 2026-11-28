@@ -323,6 +323,160 @@ CREATE TABLE IF NOT EXISTS `care_onboarding_attempts` (
   KEY `idx_ob_attempt_lookup` (`ip_address`, `event_type`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- --------------------------------------------------------
+-- Staff & Client Portal Tables
+-- --------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `care_portal_policy_acceptances` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `user_id` varchar(100) NOT NULL,
+  `policy_version` varchar(30) NOT NULL DEFAULT '1.0',
+  `full_name` varchar(150) NOT NULL,
+  `signature_name` varchar(150) NOT NULL,
+  `ip_address` varchar(64) DEFAULT NULL,
+  `accepted_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_policy_user_ver` (`user_id`, `policy_version`),
+  KEY `idx_policy_accepted_at` (`accepted_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `care_policy_agreements` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `agreement_id` varchar(100) NOT NULL,
+  `user_id` varchar(100) NOT NULL,
+  `employee_name` varchar(150) NOT NULL,
+  `employee_id_enc` varchar(512) DEFAULT NULL,
+  `job_title` varchar(120) DEFAULT NULL,
+  `department` varchar(120) DEFAULT NULL,
+  `status` enum('submitted_by_staff','completed_by_management','needs_revision') NOT NULL DEFAULT 'submitted_by_staff',
+  `submission_mode` enum('digital','uploaded_pdf','both') NOT NULL DEFAULT 'digital',
+  `staff_data_json` longtext DEFAULT NULL,
+  `management_data_json` longtext DEFAULT NULL,
+  `uploaded_vault_file` varchar(255) DEFAULT NULL,
+  `staff_signed_at` datetime DEFAULT NULL,
+  `mgmt_completed_by` varchar(150) DEFAULT NULL,
+  `mgmt_completed_at` datetime DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_agreement_uuid` (`agreement_id`),
+  KEY `idx_agreement_user` (`user_id`),
+  KEY `idx_agreement_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `care_portal_form_submissions` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `submission_id` varchar(100) NOT NULL,
+  `portal_category` enum('client_file','staff_file') NOT NULL,
+  `form_code` varchar(20) NOT NULL,
+  `form_title` varchar(180) NOT NULL,
+  `submitted_by_user_id` varchar(100) NOT NULL,
+  `submitted_by_name` varchar(150) NOT NULL,
+  `submitted_by_role` enum('client','caregiver','admin') NOT NULL DEFAULT 'caregiver',
+  `subject_name` varchar(150) NOT NULL,
+  `subject_identifier_enc` varchar(512) DEFAULT NULL,
+  `period_date` varchar(60) DEFAULT NULL,
+  `department_or_folder` varchar(120) DEFAULT NULL,
+  `submission_mode` enum('digital','uploaded_pdf','both') NOT NULL DEFAULT 'digital',
+  `form_data_json` longtext DEFAULT NULL,
+  `uploaded_vault_file` varchar(255) DEFAULT NULL,
+  `status` enum('submitted','reviewed','approved','needs_revision') NOT NULL DEFAULT 'submitted',
+  `reviewer_name` varchar(150) DEFAULT NULL,
+  `reviewer_signature` varchar(150) DEFAULT NULL,
+  `reviewer_notes` text DEFAULT NULL,
+  `reviewed_at` datetime DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_pform_uuid` (`submission_id`),
+  KEY `idx_pform_cat_code` (`portal_category`, `form_code`),
+  KEY `idx_pform_user` (`submitted_by_user_id`),
+  KEY `idx_pform_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `care_mar_records` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `mar_id` varchar(100) NOT NULL,
+  `record_type` enum('daily_mar','competency') NOT NULL DEFAULT 'daily_mar',
+  `staff_user_id` varchar(100) NOT NULL,
+  `staff_name` varchar(150) NOT NULL,
+  `participant_name` varchar(150) DEFAULT NULL,
+  `participant_dob` varchar(30) DEFAULT NULL,
+  `nd_medicaid_id_enc` varchar(512) DEFAULT NULL,
+  `mar_date` date DEFAULT NULL,
+  `allergies` varchar(255) DEFAULT NULL,
+  `pharmacy_phone` varchar(180) DEFAULT NULL,
+  `service_auth_ref` varchar(150) DEFAULT NULL,
+  `authorized_task` varchar(120) DEFAULT NULL,
+  `scheduled_rows_json` longtext DEFAULT NULL,
+  `prn_rows_json` longtext DEFAULT NULL,
+  `exception_rows_json` longtext DEFAULT NULL,
+  `competency_data_json` longtext DEFAULT NULL,
+  `audit_amendments_json` longtext DEFAULT NULL,
+  `staff_signature` varchar(150) DEFAULT NULL,
+  `staff_shift` varchar(80) DEFAULT NULL,
+  `additional_staff_sig` varchar(150) DEFAULT NULL,
+  `additional_staff_shift` varchar(80) DEFAULT NULL,
+  `incident_ref` varchar(120) DEFAULT NULL,
+  `controlled_count_ref` varchar(120) DEFAULT NULL,
+  `uploaded_vault_file` varchar(255) DEFAULT NULL,
+  `status` enum('submitted','reviewed','needs_attention') NOT NULL DEFAULT 'submitted',
+  `supervisor_review_name` varchar(150) DEFAULT NULL,
+  `supervisor_review_sig` varchar(150) DEFAULT NULL,
+  `supervisor_notes` text DEFAULT NULL,
+  `supervisor_reviewed_at` datetime DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_mar_uuid` (`mar_id`),
+  KEY `idx_mar_type_date` (`record_type`, `mar_date`),
+  KEY `idx_mar_staff` (`staff_user_id`),
+  KEY `idx_mar_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `care_training_resources` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `resource_id` varchar(100) NOT NULL,
+  `title` varchar(180) NOT NULL,
+  `category` varchar(80) NOT NULL DEFAULT 'Medication Training',
+  `description` text DEFAULT NULL,
+  `resource_type` enum('file','link','note') NOT NULL DEFAULT 'file',
+  `vault_file` varchar(255) DEFAULT NULL,
+  `external_url` varchar(500) DEFAULT NULL,
+  `uploaded_by_user_id` varchar(100) NOT NULL,
+  `uploaded_by_name` varchar(150) NOT NULL,
+  `uploaded_by_role` enum('caregiver','admin') NOT NULL DEFAULT 'caregiver',
+  `status` enum('approved','pending','archived') NOT NULL DEFAULT 'approved',
+  `is_official` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_tres_uuid` (`resource_id`),
+  KEY `idx_tres_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `care_training_completions` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `user_id` varchar(100) NOT NULL,
+  `full_name` varchar(150) NOT NULL,
+  `resource_key` varchar(100) NOT NULL,
+  `signature_name` varchar(150) NOT NULL,
+  `notes` text DEFAULT NULL,
+  `completed_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_tcomp_user_key` (`user_id`, `resource_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `care_portal_auth_logs` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `ip_address` varchar(64) NOT NULL,
+  `user_id` varchar(100) DEFAULT NULL,
+  `event_type` varchar(40) NOT NULL,
+  `details` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_pauth_rate` (`ip_address`, `event_type`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -1,16 +1,22 @@
 <?php
-    $currentPage = basename($_SERVER['PHP_SELF'], '.php');
-    $navCounts = get_admin_WaitCounts($dbConnection);
-    $totalAlerts = $navCounts['pending_requests'] + $navCounts['pending_applications'] + $navCounts['pending_onboarding'] + $navCounts['unread_messages'];
+    $currentPage  = basename($_SERVER['PHP_SELF'], '.php');
+    $navCounts    = get_admin_WaitCounts($dbConnection);
+    $portalCounts = get_portal_admin_counts($dbConnection);
+    $totalAlerts  = $navCounts['pending_requests'] + $navCounts['pending_applications'] + $navCounts['pending_onboarding'] + $navCounts['unread_messages']
+                  + $portalCounts['pending_portal_users'] + $portalCounts['pending_agreements'] + $portalCounts['pending_portal_forms'] + $portalCounts['pending_mar_reviews'];
 
     $pageMeta = [
-        'dashboard'    => ['title' => 'Executive Dashboard', 'sub' => 'Overview of care operations, applications & inquiries'],
-        'requests'     => ['title' => 'Service Requests', 'sub' => 'Manage client home care requests and caregiver assignments'],
-        'applications' => ['title' => 'Caregiver Applications', 'sub' => 'Review, vet, and onboard prospective caregivers'],
-        'onboarding'   => ['title' => 'Staff Onboarding Packets', 'sub' => 'Verify 13-point staff onboarding documents, tax forms & signed declarations'],
-        'caregivers'   => ['title' => 'Caregivers & Assignments', 'sub' => 'Manage active care staff, rates, background checks & schedules'],
-        'contacts'     => ['title' => 'Contact Inbox', 'sub' => 'Read and respond to website inquiries and messages'],
-        'profile'      => ['title' => 'Account & Admin Settings', 'sub' => 'Manage your administrator profile, security & team access'],
+        'dashboard'         => ['title' => 'Executive Dashboard', 'sub' => 'Overview of care operations, applications & inquiries'],
+        'requests'          => ['title' => 'Service Requests', 'sub' => 'Manage client home care requests and caregiver assignments'],
+        'applications'      => ['title' => 'Caregiver Applications', 'sub' => 'Review, vet, and onboard prospective caregivers'],
+        'onboarding'        => ['title' => 'Staff Onboarding Packets', 'sub' => 'Verify 13-point staff onboarding documents, tax forms & signed declarations'],
+        'caregivers'        => ['title' => 'Caregivers & Assignments', 'sub' => 'Manage active care staff, rates, background checks & schedules'],
+        'contacts'          => ['title' => 'Contact Inbox', 'sub' => 'Read and respond to website inquiries and messages'],
+        'portal-users'      => ['title' => 'Portal Users & Access Control', 'sub' => 'Approve Staff & Client portal accounts, reset passwords & track policy acceptance'],
+        'portal-compliance' => ['title' => 'Compliance Agreements (CTFH-HR-FORM-001)', 'sub' => 'Review staff acknowledgements, complete Management Sections 7–8 & export Official PDFs'],
+        'portal-forms'      => ['title' => 'Client & Staff File Forms', 'sub' => 'Inspect, counter-sign & export all 29 Client Forms and 35 Staff Personnel Forms'],
+        'portal-mar'        => ['title' => 'MAR Charting & Staff Training', 'sub' => 'RN/Supervisor MAR review, Policy 45 amendments & shared training moderation'],
+        'profile'           => ['title' => 'Account & Admin Settings', 'sub' => 'Manage your administrator profile, security & team access'],
     ];
     $activeMeta = $pageMeta[$currentPage] ?? ['title' => ucfirst($currentPage), 'sub' => 'Care That Feels Like Home Admin Console'];
 ?>
@@ -84,6 +90,47 @@
                 </span>
                 <?php if ($navCounts['unread_messages'] > 0): ?>
                     <span class="sidebar-badge badge-danger-soft" title="Unread messages"><?= $navCounts['unread_messages']; ?></span>
+                <?php endif; ?>
+            </a>
+
+            <div class="sidebar-section-label mt-3">Staff &amp; Client Portal</div>
+            <a href="<?= PROOT; ?>admin/portal-users" class="sidebar-link <?= $currentPage === 'portal-users' ? 'active' : ''; ?>">
+                <span class="sidebar-link-left">
+                    <i class="fas fa-id-badge"></i>
+                    <span>Portal Accounts</span>
+                </span>
+                <?php if ($portalCounts['pending_portal_users'] > 0): ?>
+                    <span class="sidebar-badge badge-alert" title="Pending portal accounts"><?= $portalCounts['pending_portal_users']; ?></span>
+                <?php endif; ?>
+            </a>
+
+            <a href="<?= PROOT; ?>admin/portal-compliance" class="sidebar-link <?= $currentPage === 'portal-compliance' ? 'active' : ''; ?>">
+                <span class="sidebar-link-left">
+                    <i class="fas fa-file-signature"></i>
+                    <span>Compliance Agreements</span>
+                </span>
+                <?php if ($portalCounts['pending_agreements'] > 0): ?>
+                    <span class="sidebar-badge badge-alert" title="Awaiting Management Sections 7-8"><?= $portalCounts['pending_agreements']; ?></span>
+                <?php endif; ?>
+            </a>
+
+            <a href="<?= PROOT; ?>admin/portal-forms" class="sidebar-link <?= $currentPage === 'portal-forms' ? 'active' : ''; ?>">
+                <span class="sidebar-link-left">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Client &amp; Staff Forms</span>
+                </span>
+                <?php if ($portalCounts['pending_portal_forms'] > 0): ?>
+                    <span class="sidebar-badge badge-alert" title="Unreviewed form submissions"><?= $portalCounts['pending_portal_forms']; ?></span>
+                <?php endif; ?>
+            </a>
+
+            <a href="<?= PROOT; ?>admin/portal-mar" class="sidebar-link <?= $currentPage === 'portal-mar' ? 'active' : ''; ?>">
+                <span class="sidebar-link-left">
+                    <i class="fas fa-pills"></i>
+                    <span>MAR &amp; Training Hub</span>
+                </span>
+                <?php if (($portalCounts['pending_mar_reviews'] + $portalCounts['pending_training_resources']) > 0): ?>
+                    <span class="sidebar-badge badge-alert" title="Pending MAR reviews or training resources"><?= $portalCounts['pending_mar_reviews'] + $portalCounts['pending_training_resources']; ?></span>
                 <?php endif; ?>
             </a>
 

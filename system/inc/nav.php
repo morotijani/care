@@ -53,6 +53,9 @@
                     <li class="nav-item">
                         <a class="nav-link" href="<?= PROOT; ?>contact">Contact us</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-primary" href="<?= PROOT; ?>portal/">Staff &amp; Client Portal</a>
+                    </li>
                     </ul>
                     <div class="d-sm-none p-3 mt-n3">
                         <a class="btn btn-primary w-100 mb-1" href="<?= PROOT; ?>request">

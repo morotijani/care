@@ -189,8 +189,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_onboarding']))
 
     $additional_notes = trim($_POST['additional_notes'] ?? '');
 
-    // Check required document uploads for W-4 (8), I-9 (9), and the 4 Final Onboarding Documents (11)
+    // Check required document uploads for FWA (4), W-4 (8), I-9 (9), and the 4 Final Onboarding Documents (11)
     $mandatoryUploadLabels = [
+        'fwa_certificate_file'    => 'FWA Certificate (Item 4)',
         'w4_file'                 => 'Signed Form W-4 (Item 8)',
         'i9_file'                 => 'Signed Form I-9 (Item 9)',
         'policy_declaration_file' => 'Policy Declaration Document (Item 11)',
@@ -1185,35 +1186,61 @@ $prefillEmail = $_SESSION['ONBOARDING_PREFILL_EMAIL'] ?? '';
                         <div class="gf-q-title">
                             <span class="gf-q-number">4</span>
                             <span>FWA certificate <span class="gf-req">*</span></span>
+                            <span class="vault-badge ms-auto"><i class="fas fa-lock"></i> AES-256 Encrypted</span>
                         </div>
-                        <div class="gf-q-desc">Fraud, Waste, and Abuse (FWA) training certification status and certificate upload.</div>
+                        <div class="gf-q-desc">
+                            Complete the official North Dakota <strong>QSP Fraud, Waste, and Abuse (FWA)</strong> course using the link below, download your certificate of completion, and upload it here before submitting.
+                        </div>
+
+                        <!-- Step 1: External ND QSP FWA Course Link -->
+                        <div class="p-3 rounded-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: #f0fdf4; border: 1px solid #bbf7d0;">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="fas fa-graduation-cap text-success fs-4 mt-1"></i>
+                                <div>
+                                    <div class="fw-semibold small text-dark">ND QSP Fraud, Waste &amp; Abuse (FWA) Training Portal</div>
+                                    <div class="text-muted" style="font-size: 0.78rem;">
+                                        Step 1: Open the link, complete the training &amp; forms, and download your FWA certificate.
+                                    </div>
+                                    <div class="mt-1">
+                                        <a href="https://www.cnd.nd.gov/STLPCatalog/325/PUBLICCOURSESPOSTEDONWEBSITES/QSPFraudWasteAbuseC/story.html"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="small text-success text-break fw-medium">
+                                            https://www.cnd.nd.gov/STLPCatalog/325/PUBLICCOURSESPOSTEDONWEBSITES/QSPFraudWasteAbuseC/story.html
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="https://www.cnd.nd.gov/STLPCatalog/325/PUBLICCOURSESPOSTEDONWEBSITES/QSPFraudWasteAbuseC/story.html"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-sm btn-success fw-medium flex-shrink-0">
+                                <i class="fas fa-arrow-up-right-from-square me-1"></i>Open FWA Course
+                            </a>
+                        </div>
 
                         <div class="mb-3">
                             <label class="gf-choice">
                                 <input type="radio" name="fwa_status" value="Completed" required>
-                                <span>Completed — FWA Certificate attached below</span>
+                                <span>Completed via ND FWA Portal — Certificate attached below</span>
                             </label>
                             <label class="gf-choice">
-                                <input type="radio" name="fwa_status" value="In Progress">
-                                <span>In Progress — Currently completing FWA training</span>
-                            </label>
-                            <label class="gf-choice">
-                                <input type="radio" name="fwa_status" value="Needs Training Link">
-                                <span>Not Yet Started — Requesting FWA training portal access</span>
+                                <input type="radio" name="fwa_status" value="Completed Previously">
+                                <span>Previously Completed — Valid FWA Certificate attached below</span>
                             </label>
                         </div>
 
                         <div class="gf-upload-box">
                             <div>
-                                <div class="fw-medium small"><i class="fas fa-file-shield text-success me-1"></i>Upload FWA Certificate</div>
-                                <div class="gf-file-name" id="fn_fwa_certificate_file">Encrypted on upload &bull; PDF, JPG, or PNG (Max 10MB)</div>
+                                <div class="fw-medium small"><i class="fas fa-file-shield text-success me-1"></i>Step 2: Upload Downloaded FWA Certificate <span class="gf-req">*</span></div>
+                                <div class="gf-file-name" id="fn_fwa_certificate_file">Required &bull; Encrypted on upload (PDF, JPG, or PNG, Max 10MB)</div>
                             </div>
                             <label class="gf-upload-btn">
-                                <i class="fas fa-arrow-up-from-bracket"></i> Add file
-                                <input type="file" name="fwa_certificate_file" class="d-none gf-file-input" data-target="fn_fwa_certificate_file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx">
+                                <i class="fas fa-arrow-up-from-bracket"></i> Upload Certificate
+                                <input type="file" name="fwa_certificate_file" class="d-none gf-file-input" data-target="fn_fwa_certificate_file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" required>
                             </label>
                         </div>
-                        <div class="gf-error-msg"><i class="fas fa-circle-exclamation"></i> Please select your FWA certificate status.</div>
+                        <div class="gf-error-msg"><i class="fas fa-circle-exclamation"></i> Please select your FWA status and upload your downloaded FWA certificate before continuing.</div>
                     </div>
 
                     <!-- 5. SFN749/CNA/LPN/RN -->

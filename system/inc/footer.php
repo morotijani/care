@@ -26,6 +26,9 @@
                     <li class="nav-item">
                         <a class="nav-link py-2 px-3 mx-1" href="<?= PROOT; ?>contact">Contact</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link py-2 px-3 mx-1 fw-semibold" href="<?= PROOT; ?>portal/">Staff &amp; Client Portal</a>
+                    </li>
                 </ul>
             </div>
             <div class="d-sm-flex align-items-center justify-content-between pt-4 mt-2 mt-sm-0">

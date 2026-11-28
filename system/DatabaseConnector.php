@@ -5,6 +5,7 @@
     require_once ("Functions.php");
     require_once ("helpers.php");
     require_once ("Security.php");
+    require_once ("PortalHelper.php");
 	
     $driver = $_ENV['DB_DRIVER'] ?? 'mysql';
     $hostname = $_ENV['DB_HOST'] ?? 'localhost';
