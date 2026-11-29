@@ -131,7 +131,7 @@
                         <hr style='border:none;border-top:1px solid #e2e8f0;margin:20px 0;'>
                         <p style='font-size:13px;color:#64748b;'>
                             <strong>Care That Feels Like Home Corporation</strong><br>
-                            121 E Arikara Ave, Bismarck, ND Apt 307<br>
+                            311 E Thayer #122, Bismarck, ND, United States, 58501<br>
                             Phone: +1 (701) 934-4903 | Email: info@carethatfeelslikehome.com
                         </p>
                     </div>

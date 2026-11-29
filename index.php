@@ -1,28 +1,20 @@
 <?php
-    require_once "system/DatabaseConnector.php";
-    $title = "Home Care Services";
-    $body_class = '';
-    include "system/inc/head.php";
-    include "system/inc/nav.php";
+require_once "system/DatabaseConnector.php";
+$title      = "Compassionate Home Care in Bismarck & Mandan";
+$body_class = '';
+include "system/inc/head.php";
+include "system/inc/nav.php";
 ?>
 
-
-    <!-- Hero slider -->
-    <section class="position-relative min-vh-100 py-5" data-bs-theme="light">
-
-        <!-- Background image slider -->
-            <div class="swiper swiper-scale-effect position-absolute top-0 start-0 w-100 h-100" data-swiper-options='{
-                "effect": "fade",
-                "speed": 800,
-                "autoplay": {
-                    "delay": 7000,
-                    "disableOnInteraction": false
-                },
-                "pagination": {
-                    "el": ".swiper-pagination",
-                    "clickable": true
-                }
-            }'>
+    <!-- Modern Full-Bleed Hero with Emerald-Slate Gradient Scrim -->
+    <section class="ct-hero">
+        <!-- Background Swiper Slider -->
+        <div class="swiper swiper-scale-effect position-absolute top-0 start-0 w-100 h-100" data-swiper-options='{
+            "effect": "fade",
+            "speed": 900,
+            "autoplay": { "delay": 6500, "disableOnInteraction": false },
+            "pagination": { "el": ".hero-pagination", "clickable": true }
+        }'>
             <div class="swiper-wrapper">
                 <div class="swiper-slide">
                     <div class="swiper-slide-cover" style="background-image: url(<?= PROOT; ?>assets/media/nurse-education.jpg);"></div>
@@ -34,344 +26,321 @@
                     <div class="swiper-slide-cover" style="background-image: url(<?= PROOT; ?>assets/media/home-service.jpg);"></div>
                 </div>
             </div>
-            <div class="swiper-pagination mb-4"></div>
         </div>
+        <div class="ct-hero-scrim"></div>
 
-        <!-- Content -->
-        <div class="container position-relative z-2 py-lg-3 py-xl-5 my-5">
-            <div class="row pt-md-3 py-xxl-5 my-5">
-                <div class="col py-5 mb-md-4 mb-lg-5">
-                    <h1 class="display-1 fw-bold text-shadow-sm text-uppercase text-primary mb-4" style="text-shadow: 5px 0 0 #ccc;">Care That Feels Like Home</h1>
-                    <p class="d-block fs-xl pb-2 mb-4 mb-md-5 text-white" style="max-width: 500px;">Providing compassionate care for the elderly, the sick, and children in the comfort of your home.</p>
-                    <div class="position-relative d-inline-flex align-items-center">
-                        <a href="<?= PROOT; ?>request" class="btn btn-primary btn-lg me-sm-3 mb-3">Request Service</a>
-                        <a href="<?= PROOT; ?>apply" class="btn btn-outline-light btn-lg mb-3">Apply as Caregiver</a>
+        <!-- Hero Foreground Content -->
+        <div class="container position-relative z-2 py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <span class="ct-hero-badge mb-4">
+                        <i class="fas fa-award"></i> North Dakota QSP • Provider ID 1496785
+                    </span>
+                    <h1 class="display-2 fw-bold text-white mb-4" style="line-height: 1.06;">
+                        Home Care That Truly Feels Like Home.
+                    </h1>
+                    <p class="fs-lg mb-4 pb-2" style="color: rgba(255,255,255,0.85); max-width: 580px; line-height: 1.65;">
+                        Compassionate, dependable personal care, companionship, skilled nursing education, and non-medical transportation for seniors, individuals with disabilities, and families across Bismarck–Mandan.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="<?= PROOT; ?>request" class="btn btn-primary btn-lg">
+                            <i class="fas fa-heart-pulse me-2"></i>Request Home Care
+                        </a>
+                        <a href="<?= PROOT; ?>apply" class="btn btn-ct-glass btn-lg">
+                            <i class="fas fa-user-nurse me-2"></i>Join as Caregiver
+                        </a>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Stats -->
-    <section class="bg-secondary pb-2 pb-sm-3 pb-md-4 pb-lg-5 mb-xl-3 mb-xxl-5">
-        <div class="container rounded-5 py-4 py-md-5 px-lg-5">
-            <div class="row row-cols-2 row-cols-md-4 g-0">
-                <div class="col d-md-flex justify-content-center text-center text-md-start position-relative">
-                    <div class="position-absolute top-50 end-0 translate-middle-y border-end" style="height: 60px;"></div>
-                    <div class="p-3 px-sm-0 py-sm-4">
-                        <div class="h2 display-5 text-primary mb-0">540+</div>
-                        <span>Happy clients</span>
-                    </div>
-                </div>
-                <div class="col d-md-flex justify-content-center text-center text-md-start position-relative">
-                    <div class="position-absolute top-50 end-0 translate-middle-y border-end d-none d-md-block" style="height: 60px;"></div>
-                    <div class="p-3 px-sm-0 py-sm-4">
-                        <div class="h2 display-5 text-primary mb-0">10+</div>
-                        <span>Services</span>
-                    </div>
-                </div>
-                <div class="col d-md-flex justify-content-center text-center text-md-start position-relative">
-                    <div class="position-absolute top-50 end-0 translate-middle-y border-end" style="height: 60px;"></div>
-                        <div class="p-3 px-sm-0 py-sm-4">
-                            <div class="h2 display-5 text-primary mb-0">10+</div>
-                            <span>Full time specialists</span>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div class="ct-hero-card">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="badge rounded-pill px-3 py-2" style="background: rgba(94,234,212,0.2); color: #5eead4;">
+                                <i class="fas fa-shield-heart me-1"></i>Our Care Promise
+                            </span>
+                            <span class="small" style="color: #cbd5e1;">Bismarck–Mandan, ND</span>
                         </div>
-                    </div>
-                    <div class="col d-md-flex justify-content-center text-center text-md-start position-relative">
-                    <div class="p-3 px-sm-0 py-sm-4">
-                        <div class="h2 display-5 text-primary mb-0">100%</div>
-                        <span>Good times</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-     <!-- Services -->
-      <section class="container py-5 my-md-2 my-lg-3 my-xl-4 my-xxl-5">
-        <div class="row align-items-center py-1 py-sm-3 py-md-4 my-lg-2">
-          <div class="col-lg-4 offset-xl-1">
-            <h2 class="h1 text-center text-lg-start pb-3 pb-lg-1">Our servises</h2>
-
-            <!-- Show on screens > 992px -->
-            <ul class="list-unstyled d-none d-lg-block pb-3 mb-3 mb-lg-4">
-              <li class="d-flex pt-2">
-                <i class="ai-check-alt fs-4 text-primary mt-n1 me-2"></i>
-                We provide professional and
-              </li>
-              <li class="d-flex pt-2">
-                <i class="ai-check-alt fs-4 text-primary mt-n1 me-2"></i>
-                compassionate care services
-              </li>
-              <li class="d-flex pt-2">
-                <i class="ai-check-alt fs-4 text-primary mt-n1 me-2"></i>
-               tailored to meet the unique needs of each individual.
-              </li>
-            </ul>
-            <a class="btn btn-primary d-none d-lg-inline-flex" href="<?= PROOT; ?>services">See all servises</a>
-          </div>
-
-          <div class="col-lg-8 col-xl-7 col-xxl-6">
-            <div class="row row-cols-1 row-cols-sm-2">
-              <div class="col">
-                <div class="card border-0 bg-primary bg-opacity-10">
-                  <div class="card-body">
-                    <i class="ai-rocket fs-1 text-primary d-block mb-3"></i>
-                    <h3 class="h4">Non-Medical Transportation</h3>
-                    <p class="fs-sm">Safe and reliable transport for local and out-of-town appointments.</p>
-                  </div>
-                </div>
-                <div class="card border-0 bg-info bg-opacity-10 mt-4">
-                  <div class="card-body">
-                    <i class="ai-home fs-1 text-info d-block mb-3"></i>
-                    <h3 class="h4">Home Services</h3>
-                    <p class="fs-sm">Comprehensive support for daily living, meal preparation, and home upkeep.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="col pt-lg-3">
-                <div class="card border-0 bg-warning bg-opacity-10 mt-4 mt-sm-0 mt-lg-4">
-                  <div class="card-body">
-                    <i class="ai-heart-filled fs-1 text-warning d-block mb-3"></i>
-                    <h3 class="h4">Companionship</h3>
-                    <p class="fs-sm">Meaningful companionship that nurtures emotional well-being.</p>
-                  </div>
-                </div>
-                <div class="card border-0 bg-danger bg-opacity-10 mt-4">
-                  <div class="card-body">
-                    <i class="ai-user-group fs-2 text-danger d-block mb-3"></i>
-                    <h3 class="h4">Nurse Education</h3>
-                    <p class="fs-sm">Skilled nurses provide comprehensive personal care for clients with advanced health needs...</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Show button on screens < 992px -->
-            <div class="d-lg-none text-center pt-3 mt-3 mt-sm-4">
-              <a class="btn btn-primary" href="#">See all servises</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-       <!-- How it works (Steps) -->
-      <section class="overflow-hidden pt-5 mt-md-3 mt-lg-2 mt-xl-4 mt-xxl-5">
-        <div class="container pt-2 pt-sm-4 pt-lg-5">
-          <h2 class="h1 text-center pb-3 mb-0">How does it work?</h2>
-            <p class="fs-lg text-muted text-center mb-3 mb-lg-4">Getting started with our home care services is simple and straightforward.</p>
-
-
-          <!-- Step -->
-          <div class="row align-items-center position-relative pb-5 pb-lg-0 mb-1 mb-sm-2 mb-md-4 mb-lg-0">
-            <div class="col-md-6 col-xl-5 offset-lg-1 order-md-2 pb-2 pb-md-0 mb-4 mb-md-0" data-aos="fade-left" data-aos-duration="500" data-aos-offset="250" data-disable-parallax-down="md">
-              <img class="d-dark-mode-none" src="<?= PROOT; ?>assets/media/request.png" width="525" alt="Image">
-              <img class="d-none d-dark-mode-block" src="<?= PROOT; ?>assets/media/request.png" width="525" alt="Image">
-            </div>
-            <div class="col-md-6 col-lg-5 col-xl-4 offset-xl-1 order-md-1" data-aos="fade-right" data-aos-duration="500" data-aos-offset="250" data-disable-parallax-down="md">
-              <div class="pe-md-4 pe-lg-0">
-                <span class="badge fs-sm bg-primary bg-opacity-10 text-primary mb-3 mb-lg-4">Step 01</span>
-                <h3 class="h2 mb-3 mb-lg-4">Request Service</h3>
-                <p class="pb-1 pb-lg-0 mb-4 mb-lg-5">Fill out our online form with your care needs and preferences.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Arrow -->
-          <div class="d-none d-lg-flex justify-content-center" data-aos="fade-in" data-aos-duration="500" data-aos-offset="250">
-            <svg class="d-block text-primary" width="339" height="365" viewBox="0 0 339 365" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left: -150px; margin-top: -140px; margin-bottom: -108px;">
-              <path d="M324 291.371C120.111 291.37 240.756 58.7225 1.00032 73.2606" stroke="url(#arrow1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"></path>
-              <path d="M337.375 290.62C338.074 290.998 338.074 292.001 337.375 292.379L328.476 297.196C327.81 297.557 327 297.074 327 296.317L327 286.683C327 285.925 327.81 285.443 328.476 285.803L337.375 290.62Z" fill="currentColor"></path>
-              <defs>
-                <linearGradient id="arrow1" x1="324" y1="291.5" x2="-2.99974" y2="72.4997" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stop-color="currentColor"></stop>
-                  <stop offset="1" stop-color="currentColor" stop-opacity="0"></stop>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-
-          <!-- Step -->
-          <div class="row align-items-center position-relative pb-5 pb-lg-0 mb-1 mb-sm-2 mb-md-4 mb-lg-0">
-            <div class="col-md-6 col-xl-5 offset-xl-1 pb-2 pb-md-0 mb-4 mb-md-0" data-aos="fade-right" data-aos-duration="500" data-aos-offset="250" data-disable-parallax-down="md">
-              <img class="d-dark-mode-none" src="<?= PROOT; ?>assets/media/consultation.png" width="473" alt="Image">
-              <img class="d-none d-dark-mode-block" src="<?= PROOT; ?>assets/media/consultation.png" width="473" alt="Image">
-            </div>
-            <div class="col-md-6 col-lg-5 col-xl-4 offset-lg-1" data-aos="fade-left" data-aos-duration="500" data-aos-offset="250" data-disable-parallax-down="md">
-              <div class="ps-md-4 ps-lg-0">
-                <span class="badge fs-sm bg-primary bg-opacity-10 text-primary mb-3 mb-lg-4">Step 02</span>
-                <h3 class="h2 mb-3 mb-lg-4">Consultation</h3>
-               <p class="pb-1 pb-lg-0 mb-4 mb-lg-5">We'll contact you to discuss your specific needs and create a care plan.</p>
-              </div>
-            </div>
-          </div>
-
-          
-
-          <!-- Arrow -->
-          <div class="d-none d-lg-flex justify-content-center" data-aos="fade-in" data-aos-duration="500" data-aos-offset="250">
-            <svg class="d-block text-primary" width="263" height="275" viewBox="0 0 263 275" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-top: -60px; margin-left: -120px; margin-bottom: -80px;">
-              <path d="M8.13678 249.647C7.47108 250.081 6.59001 249.602 6.59106 248.808L6.60444 238.689C6.60544 237.931 7.4158 237.45 8.08162 237.811L16.5478 242.408C17.2136 242.77 17.2512 243.712 16.6163 244.125L8.13678 249.647Z" fill="currentColor"></path>
-              <path d="M261.961 37.8891C216.908 65.6243 128.226 135.486 133.916 193.05C141.029 265.005 265.134 173.468 173.666 148.634C89.2542 125.715 30.9125 210.547 13.9796 236.702" stroke="url(#arrow2)" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"></path>
-              <defs>
-                <linearGradient id="arrow2" x1="13.9797" y1="234.5" x2="276.704" y2="60.1939" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stop-color="currentColor"></stop>
-                  <stop offset="1" stop-color="currentColor" stop-opacity="0"></stop>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-
-          <!-- Step -->
-          <div class="row align-items-center position-relative pb-5 pb-lg-0 mb-1 mb-sm-2 mb-md-4 mb-lg-0">
-            <div class="col-md-6 col-xl-5 offset-lg-1 order-md-2 pb-2 pb-md-0 mb-4 mb-md-0" data-aos="fade-left" data-aos-duration="500" data-aos-offset="250" data-disable-parallax-down="md">
-              <img class="d-dark-mode-none" src="<?= PROOT; ?>assets/media/matching.png" width="525" alt="Image">
-              <img class="d-none d-dark-mode-block" src="<?= PROOT; ?>assets/media/matching.png" width="525" alt="Image">
-            </div>
-            <div class="col-md-6 col-lg-5 col-xl-4 offset-xl-1 order-md-1" data-aos="fade-right" data-aos-duration="500" data-aos-offset="250" data-disable-parallax-down="md">
-              <div class="pe-md-4 pe-lg-0">
-                <span class="badge fs-sm bg-primary bg-opacity-10 text-primary mb-3 mb-lg-4">Step 03</span>
-                <h3 class="h2 mb-3 mb-lg-4">Caregiver Matching</h3>
-                <p class="pb-1 pb-lg-0 mb-4 mb-lg-5">We'll match you with the most suitable caregiver for your needs.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Arrow -->
-          <div class="d-none d-lg-flex justify-content-center" data-aos="fade-in" data-aos-duration="500" data-aos-offset="250">
-            <svg class="d-block text-primary" width="339" height="365" viewBox="0 0 339 365" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left: -150px; margin-top: -140px; margin-bottom: -108px;">
-              <path d="M324 291.371C120.111 291.37 240.756 58.7225 1.00032 73.2606" stroke="url(#arrow1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"></path>
-              <path d="M337.375 290.62C338.074 290.998 338.074 292.001 337.375 292.379L328.476 297.196C327.81 297.557 327 297.074 327 296.317L327 286.683C327 285.925 327.81 285.443 328.476 285.803L337.375 290.62Z" fill="currentColor"></path>
-              <defs>
-                <linearGradient id="arrow1" x1="324" y1="291.5" x2="-2.99974" y2="72.4997" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stop-color="currentColor"></stop>
-                  <stop offset="1" stop-color="currentColor" stop-opacity="0"></stop>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          
-
-            <!-- Step -->
-            <div class="row align-items-center position-relative">
-                
-                <div class="col-md-6 col-lg-5 col-xl-4 offset-lg-1 order-md-2" data-aos="fade-right" data-aos-duration="500" data-aos-offset="250" data-disable-parallax-down="md">
-                    <div class="pe-md-4 pe-lg-0">
-                        <span class="badge fs-sm bg-primary bg-opacity-10 text-primary mb-3 mb-lg-4">Step 04</span>
-                        <h3 class="h2 mb-3 mb-lg-4">Begin Care</h3>
-                        <p class="pb-1 pb-lg-0 mb-4 mb-lg-5">Your caregiver will start providing the agreed-upon services at your home.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-xl-5 offset-xl-1 order-md-1 d-md-flex justify-content-end pb-2 pb-md-0 mb-4 mb-md-0" data-aos="fade-left" data-aos-duration="500" data-aos-offset="250" data-disable-parallax-down="md">
-                    <img class="d-dark-mode-none" src="<?= PROOT; ?>assets/media/care.png" width="473" alt="Image">
-                    <img class="d-none d-dark-mode-block" src="<?= PROOT; ?>assets/media/care.png" width="473" alt="Image">
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    
-    <!-- Testimonials carousel -->
-    <section class="bg-secondary">
-        <div class="container py-5 mb-1 mb-sm-2 my-lg-3 my-xl-4 my-xxl-5">
-            <div class="row justify-content-center pt-2 pt-sm-4 pb-4 mb-2 mb-lg-3">
-                <div class="col-lg-8 col-xl-7 col-xxl-6 text-center pt-2">
-                    <h2 class="h1 mb-1">Testimonials from our clients</h2>
-                </div>
-            </div>
-            <div class="swiper pb-2 pb-sm-4" data-swiper-options='{
-                "slidesPerView": 1,
-                "spaceBetween": 24,
-                "loop": true,
-                "pagination": {
-                    "el": ".swiper-pagination",
-                    "clickable": true
-                },
-                "breakpoints": {
-                    "800": {
-                        "slidesPerView": 2
-                    }
-                }
-            }'>
-                <div class="swiper-wrapper pt-5">
-
-                    <!-- Item -->
-                    <div class="swiper-slide h-auto">
-                        <div class="card border-0 bg-info bg-opacity-10 h-100 text-center">
-                            <div class="polygon-avatar bg-info mx-auto translate-middle-y">
-                                <img src="<?= PROOT; ?>assets/media/default-profile.png" alt="Sarah Johnson">
-                            </div>
-                            <div class="card-body pt-0 mt-n4">
-                                <p class="card-text fs-xl">"The caregiver assigned to my mother was exceptional. She was professional, compassionate, and truly cared about my mother's well-being. I highly recommend this service to anyone looking for quality home care."</p>
-                            </div>
-                            <div class="card-footer border-0 pt-0">
-                                <div class="h4 mb-1">Sarah Johnson</div>
-                                <span>Elderly Care Client</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="swiper-slide h-auto">
-                        <div class="card border-0 bg-warning bg-opacity-10 h-100 text-center">
-                            <div class="polygon-avatar bg-warning mx-auto translate-middle-y">
-                                <img src="<?= PROOT; ?>assets/media/default-profile.png" alt="Michael & Lisa Thompson">
-                            </div>
-                            <div class="card-body pt-0 mt-n4">
-                                <p class="card-text fs-xl">"Finding reliable childcare was a challenge until we discovered this service. Our caregiver is amazing with our children, and we feel completely at ease knowing they are in good hands."</p>
-                            </div>
-                            <div class="card-footer border-0 pt-0">
-                                <div class="h4 mb-1">Michael & Lisa Thompson</div>
-                                <span>Child Care Clients</span>
-                            </div>
+                        <h3 class="h5 fw-bold text-white mb-3">Trusted, Compliant &amp; Person-Centered</h3>
+                        <ul class="list-unstyled small mb-4" style="color: #e2e8f0;">
+                            <li class="d-flex align-items-start gap-2 mb-3">
+                                <i class="fas fa-check-circle mt-1" style="color: #5eead4;"></i>
+                                <span><strong>Background-Screened Caregivers</strong> verified through ND QSP &amp; SFN 749 standards.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2 mb-3">
+                                <i class="fas fa-check-circle mt-1" style="color: #5eead4;"></i>
+                                <span><strong>7-Day Service Continuity</strong> &amp; transparent Electronic Visit Verification (EVV).</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2 mb-0">
+                                <i class="fas fa-check-circle mt-1" style="color: #5eead4;"></i>
+                                <span><strong>Full Policy Transparency</strong> with 51 published QSP, HCBS &amp; HIPAA standards.</span>
+                            </li>
+                        </ul>
+                        <div class="d-flex align-items-center justify-content-between pt-3 border-top border-white border-opacity-10">
+                            <a href="tel:+17019344903" class="text-white fw-bold text-decoration-none">
+                                <i class="fas fa-phone-volume me-2" style="color: #5eead4;"></i>(701) 934-4903
+                            </a>
+                            <a href="<?= PROOT; ?>policies" class="small fw-semibold text-decoration-none" style="color: #5eead4;">
+                                View Policies &rarr;
+                            </a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Pagination (bullets) -->
-                <div class="swiper-pagination position-relative bottom-0 mt-2 mt-lg-3 pt-4"></div>
             </div>
         </div>
     </section>
 
-    <!-- CTA section -->
-    <section class="container py-5 my-md-2 my-lg-4 my-xl-5">
-        <div class="row align-items-center">
-            <div class="col-md-6 pb-2 pb-md-0 mb-4 mb-md-0">
-                <div class="ratio ratio-16x9 bg-position-center rounded-3 overflow-hidden" style="background-image: url(<?= PROOT; ?>assets/media/started.jpg); background-size: cover;">
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-5 offset-xl-1">
-                <h2 class="h1 pb-3">Ready to Get Started?</h2>
-                <p class="fs-lg pb-3 mb-3">Whether you need care for yourself, a loved one, or are interested in joining our team of caregivers, we're here to help.</p>
-                <div class="d-flex flex-column flex-sm-row">
-                    <a href="<?= PROOT; ?>request" class="btn btn-primary btn-lg me-sm-3 mb-3">Request Service</a>
-                    <a href="<?= PROOT; ?>apply" class="btn btn-outline-primary btn-lg mb-3">Apply as Caregiver</a>
+    <!-- Floating Stats Ribbon -->
+    <section class="ct-stats-strip">
+        <div class="container">
+            <div class="ct-stats-card">
+                <div class="row row-cols-2 row-cols-md-4 g-4 text-center">
+                    <div class="col">
+                        <div class="ct-stat-num">540+</div>
+                        <div class="small fw-semibold text-muted mt-1">Happy Clients Served</div>
+                    </div>
+                    <div class="col">
+                        <div class="ct-stat-num">18+</div>
+                        <div class="small fw-semibold text-muted mt-1">Specialized Services</div>
+                    </div>
+                    <div class="col">
+                        <div class="ct-stat-num">51</div>
+                        <div class="small fw-semibold text-muted mt-1">QSP Compliance Policies</div>
+                    </div>
+                    <div class="col">
+                        <div class="ct-stat-num">100%</div>
+                        <div class="small fw-semibold text-muted mt-1">Heartfelt Dedication</div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="container pt-5 pb-sm-3 mt-2 mt-sm-4 mb-2 mb-md-3 mb-lg-4 mb-xxl-5">
-        <!-- Item -->
-        <div class="row align-items-center pt-xl-2 pb-5 mb-lg-2 mb-xl-3 mb-xxl-4">
-            <div class="col-md-7 col-lg-6 mb-4 mb-md-0">
-                <a class="d-block position-relative" href="portfolio-single-v1.html">
-                    <div class="bg-danger rounded-5 position-absolute top-0 start-0 w-100 h-100" data-aos="zoom-in" data-aos-duration="600" data-aos-offset="250"></div>
-                    <img class="d-block position-relative z-2 ms-auto" src="<?= PROOT; ?>assets/media/community.jpeg" style="width: 536px; height: 436px; object-fit: contain" alt="Image" data-aos="fade-in" data-aos-duration="400" data-aos-offset="250">
+    <!-- Services Bento Showcase -->
+    <section class="container py-5 my-md-4">
+        <div class="row align-items-center g-5 py-3">
+            <div class="col-lg-5">
+                <span class="ct-eyebrow"><i class="fas fa-hand-holding-heart"></i> What We Do</span>
+                <h2 class="display-5 fw-bold mb-3">Tailored Home Care Designed Around Real Life</h2>
+                <p class="text-muted fs-base mb-4" style="line-height: 1.7;">
+                    Every individual deserves dignity, comfort, and independence at home. Our trained caregivers and nurses partner with families and North Dakota case managers to deliver reliable daily support.
+                </p>
+                <ul class="list-unstyled mb-4">
+                    <li class="d-flex align-items-center gap-2 mb-2 fw-medium">
+                        <i class="fas fa-check-circle" style="color: var(--ct-teal);"></i>
+                        ND Medicaid Waiver (HCBS / SPED) &amp; Private Care
+                    </li>
+                    <li class="d-flex align-items-center gap-2 mb-2 fw-medium">
+                        <i class="fas fa-check-circle" style="color: var(--ct-teal);"></i>
+                        Flexible hourly, daily, respite &amp; transition support
+                    </li>
+                    <li class="d-flex align-items-center gap-2 mb-0 fw-medium">
+                        <i class="fas fa-check-circle" style="color: var(--ct-teal);"></i>
+                        Wheelchair-accessible &amp; escort transportation
+                    </li>
+                </ul>
+                <a class="btn btn-primary" href="<?= PROOT; ?>services">
+                    Explore All 18 Services <i class="fas fa-arrow-right ms-2"></i>
                 </a>
             </div>
-            <div class="col-md-5 col-xl-4 offset-lg-1" data-aos="fade-up" data-aos-duration="400" data-aos-offset="170">
-                <div class="ps-md-3 ps-lg-0">
-                    <h2 class="h4 mb-lg-4">We are serving Bismarck Mandan surrounding community.</h2>
-                    <p class="fs-sm pb-3 pb-lg-4 mb-3">Area of operations</p>
+
+            <div class="col-lg-7">
+                <div class="row row-cols-1 row-cols-sm-2 g-4">
+                    <div class="col">
+                        <div class="ct-card">
+                            <div class="ct-icon-box"><i class="fas fa-car-side"></i></div>
+                            <h3 class="h5 fw-bold mb-2">Non-Medical &amp; Medical Transport</h3>
+                            <p class="small text-muted mb-3">Safe, punctual local &amp; out-of-town rides, trained escorts, and wheelchair-accessible van transport.</p>
+                            <a href="<?= PROOT; ?>services" class="small fw-bold text-decoration-none" style="color: var(--ct-teal);">Learn more &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="ct-card">
+                            <div class="ct-icon-box"><i class="fas fa-house-heart"></i></div>
+                            <h3 class="h5 fw-bold mb-2">Home &amp; Personal Care</h3>
+                            <p class="small text-muted mb-3">Respectful daily living support, bathing, grooming, meal prep, housekeeping, and seasonal chores.</p>
+                            <a href="<?= PROOT; ?>services" class="small fw-bold text-decoration-none" style="color: var(--ct-teal);">Learn more &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="ct-card">
+                            <div class="ct-icon-box"><i class="fas fa-hands-holding-child"></i></div>
+                            <h3 class="h5 fw-bold mb-2">Companionship &amp; Respite</h3>
+                            <p class="small text-muted mb-3">Warm social engagement that nurtures emotional well-being while giving family caregivers peace of mind.</p>
+                            <a href="<?= PROOT; ?>services" class="small fw-bold text-decoration-none" style="color: var(--ct-teal);">Learn more &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="ct-card">
+                            <div class="ct-icon-box"><i class="fas fa-user-doctor"></i></div>
+                            <h3 class="h5 fw-bold mb-2">Nurse Education &amp; Oversight</h3>
+                            <p class="small text-muted mb-3">Nurse-led guidance helping clients and families navigate care plans, medications, and chronic conditions.</p>
+                            <a href="<?= PROOT; ?>services" class="small fw-bold text-decoration-none" style="color: var(--ct-teal);">Learn more &rarr;</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- How It Works (4-Step Modern Journey) -->
+    <section class="ct-warm-section py-5">
+        <div class="container py-4">
+            <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+                <span class="ct-eyebrow"><i class="fas fa-route"></i> Simple Onboarding</span>
+                <h2 class="display-5 fw-bold mb-2">How Care Gets Started</h2>
+                <p class="text-muted mb-0">Starting dependable in-home care for yourself or a loved one takes four clear, supportive steps.</p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+                <div class="col" data-aos="fade-up" data-aos-duration="450">
+                    <div class="ct-card text-center">
+                        <span class="badge rounded-pill mb-3 px-3 py-2" style="background: var(--ct-teal-soft); color: var(--ct-teal-dark);">Step 01</span>
+                        <img src="<?= PROOT; ?>assets/media/request.png" alt="Request Service" class="img-fluid mx-auto d-block mb-3" style="height: 140px; object-fit: contain;">
+                        <h3 class="h5 fw-bold mb-2">Request Care</h3>
+                        <p class="small text-muted mb-0">Submit our quick online request form or call (701) 934-4903 with your care preferences.</p>
+                    </div>
+                </div>
+                <div class="col" data-aos="fade-up" data-aos-duration="550">
+                    <div class="ct-card text-center">
+                        <span class="badge rounded-pill mb-3 px-3 py-2" style="background: var(--ct-teal-soft); color: var(--ct-teal-dark);">Step 02</span>
+                        <img src="<?= PROOT; ?>assets/media/consultation.png" alt="Free Consultation" class="img-fluid mx-auto d-block mb-3" style="height: 140px; object-fit: contain;">
+                        <h3 class="h5 fw-bold mb-2">Free Consultation</h3>
+                        <p class="small text-muted mb-0">We discuss your goals, verify service authorizations, and build a personalized care plan.</p>
+                    </div>
+                </div>
+                <div class="col" data-aos="fade-up" data-aos-duration="650">
+                    <div class="ct-card text-center">
+                        <span class="badge rounded-pill mb-3 px-3 py-2" style="background: var(--ct-teal-soft); color: var(--ct-teal-dark);">Step 03</span>
+                        <img src="<?= PROOT; ?>assets/media/matching.png" alt="Caregiver Matching" class="img-fluid mx-auto d-block mb-3" style="height: 140px; object-fit: contain;">
+                        <h3 class="h5 fw-bold mb-2">Caregiver Match</h3>
+                        <p class="small text-muted mb-0">We match you with a vetted, compassionate caregiver trained specifically for your needs.</p>
+                    </div>
+                </div>
+                <div class="col" data-aos="fade-up" data-aos-duration="750">
+                    <div class="ct-card text-center">
+                        <span class="badge rounded-pill mb-3 px-3 py-2" style="background: var(--ct-teal-soft); color: var(--ct-teal-dark);">Step 04</span>
+                        <img src="<?= PROOT; ?>assets/media/care.png" alt="Begin Care" class="img-fluid mx-auto d-block mb-3" style="height: 140px; object-fit: contain;">
+                        <h3 class="h5 fw-bold mb-2">Begin Home Care</h3>
+                        <p class="small text-muted mb-0">Consistent care begins at home with ongoing supervisory check-ins and family peace of mind.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance & Policy Transparency Spotlight -->
+    <section class="container py-5 my-md-3">
+        <div class="rounded-5 p-4 p-md-5 text-white position-relative overflow-hidden" style="background: linear-gradient(125deg, #0f172a 0%, #115e59 68%, #0d9488 100%);">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="ct-hero-badge mb-3"><i class="fas fa-book-medical"></i> Updated November 2026</span>
+                    <h2 class="h1 text-white mb-2">Open Standards. Clear Policies. Total Accountability.</h2>
+                    <p class="mb-0" style="color: #cbd5e1; max-width: 650px;">
+                        Read our newly updated 188-page Policies &amp; Procedures Manual covering all 51 North Dakota QSP, HCBS, HIPAA confidentiality, Participant Rights, and Electronic Visit Verification (EVV) standards.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end d-flex flex-wrap justify-content-lg-end gap-2">
+                    <a href="<?= PROOT; ?>policies" class="btn btn-light fw-bold rounded-pill px-4 py-2 text-dark">
+                        <i class="fas fa-book-open me-2" style="color: var(--ct-teal-dark);"></i>Read Policies
+                    </a>
+                    <a href="<?= PROOT; ?>policy-download" class="btn btn-ct-glass">
+                        <i class="fas fa-file-pdf me-2"></i>Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="ct-sand-section py-5">
+        <div class="container py-4">
+            <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+                <span class="ct-eyebrow"><i class="fas fa-star"></i> Family Voices</span>
+                <h2 class="display-5 fw-bold mb-2">Trusted by North Dakota Families</h2>
+                <p class="text-muted mb-0">Hear directly from families who count on Care That Feels Like Home every day.</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6">
+                    <div class="ct-card d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="mb-3" style="color: #f59e0b;">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="fs-lg mb-4" style="line-height: 1.7;">
+                                "The caregiver assigned to my mother was exceptional. She was professional, compassionate, and truly cared about my mother's well-being. I highly recommend this service to anyone looking for quality home care."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 pt-3 border-top">
+                            <img src="<?= PROOT; ?>assets/media/default-profile.png" alt="Sarah Johnson" width="48" height="48" class="rounded-circle object-fit-cover">
+                            <div>
+                                <div class="fw-bold">Sarah Johnson</div>
+                                <div class="small text-muted">Elderly Care Client Family</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="ct-card d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="mb-3" style="color: #f59e0b;">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="fs-lg mb-4" style="line-height: 1.7;">
+                                "Finding reliable care was a challenge until we discovered Care That Feels Like Home. Our caregiver is wonderful, punctual, and warm—we feel completely at ease knowing our loved ones are in good hands."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 pt-3 border-top">
+                            <img src="<?= PROOT; ?>assets/media/default-profile.png" alt="Michael & Lisa Thompson" width="48" height="48" class="rounded-circle object-fit-cover">
+                            <div>
+                                <div class="fw-bold">Michael &amp; Lisa Thompson</div>
+                                <div class="small text-muted">Home Care Clients</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bismarck-Mandan Community & Final CTA -->
+    <section class="container py-5 my-md-4">
+        <div class="row align-items-center g-5 mb-5 pb-lg-4">
+            <div class="col-lg-6">
+                <div class="rounded-5 overflow-hidden shadow-lg position-relative" style="border: 4px solid var(--ct-surface);">
+                    <img src="<?= PROOT; ?>assets/media/community.jpeg" alt="Serving Bismarck and Mandan Communities" class="img-fluid w-100" style="max-height: 400px; object-fit: cover;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="ct-eyebrow"><i class="fas fa-map-location-dot"></i> Area of Operations</span>
+                <h2 class="display-5 fw-bold mb-3">Proudly Serving Bismarck, Mandan &amp; Surrounding Communities</h2>
+                <p class="text-muted fs-base mb-4" style="line-height: 1.7;">
+                    Locally headquartered at 311 E Thayer #122 in Bismarck, North Dakota, our team understands our neighbors, North Dakota winters, and the personal connection that turns home assistance into true peace of mind.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="<?= PROOT; ?>request" class="btn btn-primary">Request Service Today</a>
+                    <a href="<?= PROOT; ?>contact" class="btn btn-outline-primary">Contact Our Office</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ready to Get Started Split Card -->
+        <div class="ct-card p-4 p-md-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-sm" style="background: url(<?= PROOT; ?>assets/media/started.jpg) center/cover no-repeat;"></div>
+                </div>
+                <div class="col-lg-6 ps-lg-4">
+                    <span class="ct-eyebrow"><i class="fas fa-sparkles"></i> Get Started</span>
+                    <h2 class="h1 fw-bold mb-3">Ready for Care That Feels Like Home?</h2>
+                    <p class="text-muted mb-4">Whether you are arranging care for a loved one or looking for a meaningful career as a caregiver, our team is ready to connect with you.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="<?= PROOT; ?>request" class="btn btn-primary">Request Home Care</a>
+                        <a href="<?= PROOT; ?>apply" class="btn btn-outline-primary">Apply as Caregiver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
 <?php include "system/inc/footer.php"; ?>

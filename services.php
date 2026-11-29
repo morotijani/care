@@ -1,258 +1,115 @@
 <?php
-$title = "Our Services - ";
 require_once "system/DatabaseConnector.php";
+$title      = "Our Services";
 $body_class = '';
+
+$servicesList = [
+    ['cat' => 'transport', 'icon' => 'fa-car-side',           'title' => 'Non-Medical Transportation (Local-OOT Driver)', 'desc' => 'Safe and reliable non-medical transportation for local and out-of-town appointments so clients arrive comfortably and on time.'],
+    ['cat' => 'transport', 'icon' => 'fa-person-walking-with-cane', 'title' => 'Non-Medical Transportation (Escort)', 'desc' => 'Trained escorts accompany and support clients throughout their journey—providing hands-on assistance, comfort, and peace of mind.'],
+    ['cat' => 'transport', 'icon' => 'fa-truck-medical',      'title' => 'Non-Emergency Medical Transport', 'desc' => 'Dependable door-to-door transportation for medical visits, clinics, dialysis, and follow-up appointments.'],
+    ['cat' => 'transport', 'icon' => 'fa-wheelchair',         'title' => 'Non-Emergency Medical Transport - Wheel Chair Accessible Van', 'desc' => 'Safe, comfortable, ADA-accessible wheelchair van transportation for medical appointments and essential community trips.'],
+    ['cat' => 'personal',  'icon' => 'fa-hand-holding-heart', 'title' => 'Personal Care Service - Unit Rate', 'desc' => 'Customized daily assistance with hygiene, dressing, grooming, meal prep, and mobility tailored per authorized service unit.'],
+    ['cat' => 'personal',  'icon' => 'fa-file-medical',       'title' => 'Personal Care Service/Waiver - Unit Rate', 'desc' => 'Accessible, person-centered personal care delivered under North Dakota Medicaid HCBS / Waiver authorizations.'],
+    ['cat' => 'personal',  'icon' => 'fa-user-nurse',         'title' => 'Extended Personal Care - Nurse', 'desc' => 'Skilled nursing care for clients with advanced health needs, including clinical monitoring, wound care, and complex care routines.'],
+    ['cat' => 'personal',  'icon' => 'fa-hands-holding-circle','title' => 'Extended Personal Care - Non-Nurse', 'desc' => 'Trained caregivers supporting personal hygiene, grooming, feeding assistance, and safe mobility to preserve comfort and dignity.'],
+    ['cat' => 'personal',  'icon' => 'fa-chalkboard-user',    'title' => 'Nurse Education', 'desc' => 'Nurse-led education helping participants and families understand health conditions, medications, and safe home care routines.'],
+    ['cat' => 'support',   'icon' => 'fa-people-arrows',      'title' => 'Companionship Services', 'desc' => 'Meaningful companionship, conversation, shared hobbies, and gentle daily routine support to nurture emotional well-being.'],
+    ['cat' => 'support',   'icon' => 'fa-mug-hot',            'title' => 'Respite Care', 'desc' => 'Dependable temporary relief for family caregivers—ensuring your loved one receives seamless, attentive care while you recharge.'],
+    ['cat' => 'support',   'icon' => 'fa-eye',                'title' => 'Supervision', 'desc' => 'Attentive safety oversight at home or in the community to support daily routines and prevent avoidable risks.'],
+    ['cat' => 'support',   'icon' => 'fa-arrows-turn-right',  'title' => 'Transition Coordination', 'desc' => 'Warm coordination between hospital, facility, and home—organizing schedules, transportation, and home readiness smoothly.'],
+    ['cat' => 'support',   'icon' => 'fa-box-open',           'title' => 'One Time Transition Costs', 'desc' => 'Support with essential one-time move-in and setup needs when transitioning into a safe independent living environment.'],
+    ['cat' => 'home',      'icon' => 'fa-house-chimney',      'title' => 'Home Service', 'desc' => 'Light housekeeping, nutritious meal preparation, laundry, dishes, and daily home upkeep for a clean, comfortable home.'],
+    ['cat' => 'home',      'icon' => 'fa-leaf',               'title' => 'Chore - Lawn Care', 'desc' => 'Seasonal mowing, trimming, and outdoor maintenance to keep yards safe, tidy, and accessible.'],
+    ['cat' => 'home',      'icon' => 'fa-snowflake',          'title' => 'Chore - Snow Removal', 'desc' => 'Prompt North Dakota winter clearing of driveways, walkways, and entry steps to prevent slips and maintain safe access.'],
+    ['cat' => 'home',      'icon' => 'fa-screwdriver-wrench', 'title' => 'Chore - Labor', 'desc' => 'Reliable general labor support including light home maintenance, heavy household tasks, and safe space preparation.'],
+];
+
 include "system/inc/head.php";
 include "system/inc/nav.php";
-
 ?>
-<!-- Breadcrumb + Services grid -->
-<section class="container py-5 mt-5 mb-md-3 mb-lg-4 mb-xxl-5">
 
-    <!-- Breadcrumb -->
-    <nav aria-label="breadcrumb">
-        <ol class="pt-lg-3 pb-lg-4 pb-2 breadcrumb">
-            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Services</li>
-        </ol>
-    </nav>
-
-    <!-- Page title -->
-    <h1 class="text-center">Our services</h1>
-    <p class="text-center pb-4 mb-2 mb-lg-3">We offer a comprehensive range of home care services designed to meet the
-        unique needs of the elderly, the sick, and children. Our professional caregivers are trained to provide
-        compassionate and reliable care.</p>
-
-    <!-- Services grid -->
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 pb-sm-3 pb-md-4 pb-xl-5">
-
-        <!-- Item -->
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Non-Medical Transportation (Local-OOT Driver)</h3>
-                    <p class="card-text">We provide safe and reliable non-medical transportation for local and
-                        out-of-town appointments. Our trained drivers ensure clients reach their destinations
-                        comfortably and on time.</p>
+    <!-- Modern Hero -->
+    <section class="ct-page-hero">
+        <div class="container position-relative z-2">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb mb-0 small">
+                    <li class="breadcrumb-item"><a href="<?= PROOT; ?>">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Services</li>
+                </ol>
+            </nav>
+            <div class="row align-items-end g-4">
+                <div class="col-lg-8">
+                    <span class="ct-hero-badge mb-3"><i class="fas fa-grid-2"></i> 18 Authorized Home &amp; Community Services</span>
+                    <h1 class="display-3 fw-bold text-white mb-3">Our Care Services</h1>
+                    <p class="lead mb-0" style="color: rgba(255,255,255,0.82); max-width: 680px;">
+                        Comprehensive, compassionate in-home care, skilled support, chores, and accessible transportation designed to protect comfort and independence in Bismarck–Mandan.
+                    </p>
                 </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Chore - Lawn Care</h3>
-                    <p class="card-text">Our lawn care team maintains a clean and safe outdoor environment by mowing
-                        lawns, trimming hedges, and ensuring your surroundings stay beautiful and well-kept.</p>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="<?= PROOT; ?>request" class="btn btn-primary btn-lg">
+                        <i class="fas fa-heart-pulse me-2"></i>Request Care
+                    </a>
                 </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Home Service</h3>
-                    <p class="card-text">We offer home services including housekeeping, meal preparation, laundry, and
-                        other daily tasks to maintain a clean and comfortable living environment.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Non-Medical Transportation (Escort)</h3>
-                    <p class="card-text">For clients needing assistance during travel, our trained escorts accompany and
-                        support them throughout their journey—ensuring comfort, safety, and peace of mind.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Companionship Services</h3>
-                    <p class="card-text">Our caregivers provide meaningful companionship and emotional support through
-                        conversation, shared activities, and assistance with daily routines to combat loneliness.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Transition Coordination</h3>
-                    <p class="card-text">We assist clients transitioning between care settings by coordinating
-                        appointments, transportation, and home readiness for a smooth experience.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Extended Personal Care - Nurse</h3>
-                    <p class="card-text">Skilled nurses provide comprehensive personal care for clients with advanced
-                        health needs, including medication management, wound care, and routine monitoring.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Nurse Education</h3>
-                    <p class="card-text">We offer nurse-led education programs to help clients and families understand
-                        health conditions, medications, and daily care requirements.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Extended Personal Care - Non-Nurse</h3>
-                    <p class="card-text">Our trained caregivers assist with personal hygiene, grooming, feeding, and
-                        mobility support to maintain comfort and dignity.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Personal Care Service/Waiver - Unit Rate</h3>
-                    <p class="card-text">Tailored personal care services designed under waiver programs, ensuring
-                        accessible, affordable, and quality in-home support.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Respite Care</h3>
-                    <p class="card-text">We provide temporary relief for family caregivers by taking over their duties
-                        for a period, ensuring clients receive continuous care.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Supervision</h3>
-                    <p class="card-text">Our supervision services ensure clients remain safe and supported at home or in
-                        the community, providing oversight and assistance with daily activities.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Personal Care Service - Unit Rate</h3>
-                    <p class="card-text">Customized assistance for hygiene, dressing, meal prep, and other essential
-                        activities—charged per service unit for flexibility.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Chore - Snow Removal</h3>
-                    <p class="card-text">Keep pathways safe during winter. Our snow removal team clears driveways,
-                        sidewalks, and entrances to ensure accessibility and prevent accidents.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Chore - Snow Removal</h3>
-                    <p class="card-text">Keep pathways safe during winter. Our snow removal team clears driveways,
-                        sidewalks, and entrances to ensure accessibility and prevent accidents.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">One Time Transition Costs</h3>
-                    <p class="card-text">We assist with one-time transition costs related to moving or setting up a new
-                        care environment, helping clients settle safely and comfortably.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Chore - Labor</h3>
-                    <p class="card-text">We provide reliable general labor services, including home maintenance, moving
-                        support, and light repairs to maintain a safe living space.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Non-Emergency Medical Transport</h3>
-                    <p class="card-text">We provide reliable transportation services for non-emergency medical
-                        appointments. Our trained drivers ensure clients reach their destinations comfortably and
-                        safely.</p>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a class="card card-hover-primary bg-secondary border-0 h-100 text-decoration-none" href="#">
-                <div class="card-body pb-0 mb-sm-5">
-                    <svg class="d-block text-warning mb-4" width="40" height="40">
-                    </svg>
-                    <h3 class="h4 card-title mt-0">Non-Emergency Medical Transport - Wheel Chair Accessible Van</h3>
-                    <p class="card-text">Providing safe, comfortable, and reliable transportation in
-                        wheelchair-accessible vans for medical appointments and essential journeys.</p>
-                </div>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- CTA section -->
-<section class="container py-5 my-md-2 my-lg-4">
-    <div class="bg-secondary rounded-3 py-5 px-3 px-sm-4 px-lg-5">
-        <div class="text-center py-md-3 py-lg-5">
-            <h2 class="h1 pb-3">Ready to Get Started?</h2>
-            <p class="fs-lg pb-3 mb-3">Contact us today to discuss your care needs and how we can help.</p>
-            <div class="d-flex flex-column flex-sm-row justify-content-center">
-                <a href="<?= PROOT; ?>request" class="btn btn-primary btn-lg me-sm-3 mb-3">Request Service</a>
-                <a href="<?= PROOT; ?>contact" class="btn btn-outline-primary btn-lg mb-3">Contact Us</a>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+
+    <!-- Filter Pills + Services Grid -->
+    <section class="ct-warm-section py-5">
+        <div class="container py-3">
+            <!-- Category Filters -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+                <button type="button" class="ct-filter-pill active" data-cat="all">All Services (<?= count($servicesList); ?>)</button>
+                <button type="button" class="ct-filter-pill" data-cat="personal">Personal Care &amp; Nursing</button>
+                <button type="button" class="ct-filter-pill" data-cat="transport">Transportation</button>
+                <button type="button" class="ct-filter-pill" data-cat="support">Companionship &amp; Support</button>
+                <button type="button" class="ct-filter-pill" data-cat="home">Home &amp; Chores</button>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <?php foreach ($servicesList as $svc): ?>
+                    <div class="col svc-card-col" data-cat="<?= e($svc['cat']); ?>">
+                        <div class="ct-card d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="ct-icon-box"><i class="fas <?= e($svc['icon']); ?>"></i></div>
+                                <h3 class="h5 fw-bold mb-2"><?= e($svc['title']); ?></h3>
+                                <p class="small text-muted mb-4" style="line-height: 1.65;"><?= e($svc['desc']); ?></p>
+                            </div>
+                            <div class="pt-3 border-top">
+                                <a href="<?= PROOT; ?>request?service=<?= urlencode($svc['title']); ?>" class="small fw-bold text-decoration-none" style="color: var(--ct-teal);">
+                                    Request This Service <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+
+            <!-- CTA Banner -->
+            <div class="mt-5 p-4 p-md-5 rounded-5 text-white text-center" style="background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);">
+                <h2 class="h1 text-white mb-2">Not Sure Which Service Fits Best?</h2>
+                <p class="mb-4 mx-auto" style="max-width: 600px; color: #cbd5e1;">
+                    Tell us about your loved one's daily routine or North Dakota Medicaid waiver authorization—our care coordinators will guide you step by step.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a href="<?= PROOT; ?>request" class="btn btn-primary btn-lg">Request Service</a>
+                    <a href="<?= PROOT; ?>contact" class="btn btn-ct-glass btn-lg">Talk to Our Team</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.querySelectorAll('.ct-filter-pill').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.ct-filter-pill').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                var cat = btn.getAttribute('data-cat');
+                document.querySelectorAll('.svc-card-col').forEach(function (col) {
+                    col.style.display = (cat === 'all' || col.getAttribute('data-cat') === cat) ? '' : 'none';
+                });
+            });
+        });
+    </script>
 
 <?php include "system/inc/footer.php"; ?>

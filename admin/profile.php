@@ -148,7 +148,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label small fw-semibold">Office / Mailing Address</label>
-                    <input type="text" name="user_address" class="form-control" value="<?= e($admin_data['user_address'] ?? ''); ?>" placeholder="121 E Arikara Ave, Bismarck, ND">
+                    <input type="text" name="user_address" class="form-control" value="<?= e($admin_data['user_address'] ?? ''); ?>" placeholder="311 E Thayer #122, Bismarck, ND, United States, 58501">
                 </div>
                 <button type="submit" name="update_profile" class="btn btn-teal px-4">
                     <i class="fas fa-save me-2"></i>Update Profile

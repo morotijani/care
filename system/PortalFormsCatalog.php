@@ -80,7 +80,7 @@ function portal_policies_manual_catalog(): array
         'version_label'    => 'Version 1.1 (Updated Nov 2026 • 51 Policies)',
         'pages'            => 188,
         'provider_id'      => '1496785',
-        'address'          => '121 E Arikara Ave, Apt. 307, Bismarck, ND 58501',
+        'address'          => '311 E Thayer #122, Bismarck, ND, United States, 58501',
         'phone'            => '701-934-4903',
         'email'            => 'info@carethatfeelslikehome.com',
         'effective_date'   => 'November 23, 2026',
