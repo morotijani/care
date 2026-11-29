@@ -6,7 +6,7 @@ ensure_portal_schema($dbConnection);
 // If already authenticated in portal, route directly
 $existingUser = portal_current_user($dbConnection);
 if ($existingUser) {
-    if ($existingUser['user_type'] === 'caregiver' && !portal_get_policy_acceptance($dbConnection, $existingUser['user_id'], '1.0')) {
+    if ($existingUser['user_type'] === 'caregiver' && !portal_get_policy_acceptance($dbConnection, $existingUser['user_id'])) {
         redirect(PROOT . 'portal/policies');
     }
     redirect(PROOT . 'portal/dashboard');
@@ -61,8 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $_SESSION['CTFLH_PORTAL_USER'] = $account['user_id'];
                         portal_log_event($dbConnection, 'login_ok', $account['user_id'], 'Role: ' . $account['user_type']);
 
-                        if ($account['user_type'] === 'caregiver' && !portal_get_policy_acceptance($dbConnection, $account['user_id'], '1.0')) {
-                            $_SESSION['flash_success'] = 'Welcome, ' . e($account['user_fullname']) . '! Please review and accept our Policies & Procedures first.';
+                        if ($account['user_type'] === 'caregiver' && !portal_get_policy_acceptance($dbConnection, $account['user_id'])) {
+                            $_SESSION['flash_success'] = 'Welcome, ' . e($account['user_fullname']) . '! Please review and accept our updated Policies & Procedures (v' . portal_current_policy_version() . ') first.';
                             redirect(PROOT . 'portal/policies');
                         }
 

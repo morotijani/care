@@ -6,6 +6,11 @@ header('X-Frame-Options: SAMEORIGIN');
 $portalUser = portal_require_auth($dbConnection, ['caregiver']);
 $pageTitle  = 'Policies & Procedures Manual';
 $catalog    = portal_policies_manual_catalog();
+$totalPolicies = 0;
+foreach ($catalog['parts'] as $pt) {
+    $totalPolicies += count($pt['policies']);
+}
+$totalPages = (int)($catalog['pages'] ?? 188);
 $acceptance = portal_get_policy_acceptance($dbConnection, $portalUser['user_id'], $catalog['version']);
 $errorMsg   = '';
 
@@ -54,13 +59,13 @@ include __DIR__ . '/includes/sidebar.php';
                 <div class="fw-bold text-success">Policies &amp; Procedures Accepted (Version <?= e($acceptance['policy_version']); ?>)</div>
                 <div class="small text-dark">
                     Signed by <strong><?= e($acceptance['signature_name']); ?></strong> on <?= date('F j, Y \a\t g:i A', strtotime($acceptance['accepted_at'])); ?>.
-                    You can read all 50 policies below or download the full 165-page PDF anytime.
+                    You can read all <?= $totalPolicies; ?> policies below or download the full <?= $totalPages; ?>-page PDF anytime.
                 </div>
             </div>
         </div>
         <div class="d-flex gap-2">
             <a href="<?= PROOT; ?>portal/document?doc=policies&download=1" class="btn btn-success btn-sm rounded-3 fw-semibold">
-                <i class="fas fa-download me-1"></i>Download Original PDF (165 pp.)
+                <i class="fas fa-download me-1"></i>Download Original PDF (<?= $totalPages; ?> pp.)
             </a>
             <a href="<?= PROOT; ?>portal/compliance-agreement" class="btn btn-outline-success btn-sm rounded-3 fw-semibold">
                 Next: Compliance Agreement <i class="fas fa-arrow-right ms-1"></i>
@@ -71,13 +76,13 @@ include __DIR__ . '/includes/sidebar.php';
     <div class="alert alert-warning border-0 rounded-4 p-3 px-4 mb-4 shadow-sm">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div>
-                <div class="fw-bold text-dark"><i class="fas fa-lock me-2 text-warning"></i>Mandatory Step 1: Review &amp; Accept Agency Policies and Procedures</div>
+                <div class="fw-bold text-dark"><i class="fas fa-lock me-2 text-warning"></i>Mandatory Step 1: Review &amp; Accept Updated Policies and Procedures (v<?= e($catalog['version']); ?>)</div>
                 <div class="small text-secondary mt-1">
-                    Before accessing forms, MAR charting, or training modules, please review the 50 Care That Feels Like Home Policies below (and download the original PDF to keep on your device), then sign your acceptance at the bottom.
+                    Before accessing forms, MAR charting, or training modules, please review the <?= $totalPolicies; ?> Care That Feels Like Home Policies below (including updated HCBS rules and new <strong>Policy 51: EVV Policy &amp; Procedure</strong>) and download the original <?= $totalPages; ?>-page PDF for your device, then sign your acceptance at the bottom.
                 </div>
             </div>
             <a href="<?= PROOT; ?>portal/document?doc=policies&download=1" class="btn btn-dark btn-sm rounded-3 fw-semibold">
-                <i class="fas fa-file-pdf me-1"></i>Download Full PDF (165 pp.)
+                <i class="fas fa-file-pdf me-1"></i>Download Full PDF (<?= $totalPages; ?> pp.)
             </a>
         </div>
     </div>
@@ -91,13 +96,18 @@ include __DIR__ . '/includes/sidebar.php';
 <div class="card-modern p-4 mb-4">
     <div class="row align-items-center g-3">
         <div class="col-lg-8">
-            <span class="badge-soft badge-soft-primary mb-2">Version <?= e($catalog['version']); ?> • Provider ID <?= e($catalog['provider_id']); ?></span>
+            <span class="badge-soft badge-soft-primary mb-2"><?= e($catalog['version_label']); ?> • Provider ID <?= e($catalog['provider_id']); ?></span>
             <h2 class="h5 fw-bold mb-1">Care That Feels Like Home — Policies and Procedures Manual</h2>
-            <p class="small text-muted mb-0">
+            <p class="small text-muted mb-1">
                 Effective: <strong><?= e($catalog['effective_date']); ?></strong> &nbsp;|&nbsp;
                 Scheduled Review: <strong><?= e($catalog['review_date']); ?></strong> &nbsp;|&nbsp;
                 Administrator: <strong><?= e($catalog['administrator']); ?></strong> &nbsp;|&nbsp;
-                Compliance Director: <strong><?= e($catalog['compliance_lead']); ?></strong>
+                <?= $totalPolicies; ?> Policies (<?= $totalPages; ?> Pages)
+            </p>
+            <p class="small text-muted mb-0">
+                <i class="fas fa-location-dot text-teal me-1"></i><?= e($catalog['address']); ?> &nbsp;&bull;&nbsp;
+                <i class="fas fa-phone text-teal me-1"></i><?= e($catalog['phone']); ?> &nbsp;&bull;&nbsp;
+                <i class="fas fa-envelope text-teal me-1"></i><?= e($catalog['email']); ?>
             </p>
         </div>
         <div class="col-lg-4 text-lg-end d-flex flex-wrap justify-content-lg-end gap-2">
@@ -110,6 +120,21 @@ include __DIR__ . '/includes/sidebar.php';
         </div>
     </div>
 
+    <!-- What's New in Updated Manual -->
+    <div class="mt-3 p-3 rounded-3 border bg-light small d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <span class="badge bg-primary me-1">UPDATED EDITION</span>
+            <strong>New Policy 51 (CTFH-COM-EVV-001):</strong> Electronic Visit Verification (EVV) Policy &amp; Procedure (pp. 161–187), HCBS scope refinements (Policies 26–35), and EVV Appendices A–C.
+        </div>
+        <?php if ($acceptance): ?>
+            <div class="d-flex flex-wrap gap-1">
+                <a href="<?= PROOT; ?>portal/staff-forms?form=EVV-A" class="btn btn-outline-primary btn-sm rounded-3 py-0 px-2" style="font-size: 0.76rem;">EVV-A Checklist</a>
+                <a href="<?= PROOT; ?>portal/staff-forms?form=EVV-B" class="btn btn-outline-primary btn-sm rounded-3 py-0 px-2" style="font-size: 0.76rem;">EVV-B Exception</a>
+                <a href="<?= PROOT; ?>portal/staff-forms?form=EVV-C" class="btn btn-outline-primary btn-sm rounded-3 py-0 px-2" style="font-size: 0.76rem;">EVV-C Monthly Audit</a>
+            </div>
+        <?php endif; ?>
+    </div>
+
     <div class="collapse mt-3" id="fullPdfViewer">
         <div class="border rounded-3 overflow-hidden bg-light">
             <iframe src="<?= PROOT; ?>portal/document?doc=policies" style="width: 100%; height: 640px; border: 0;" title="CTFLH Policies and Procedures Manual PDF"></iframe>
@@ -117,17 +142,17 @@ include __DIR__ . '/includes/sidebar.php';
     </div>
 </div>
 
-<!-- Search & Filter Bar for All 50 Policies -->
+<!-- Search & Filter Bar for All 51 Policies -->
 <div class="card-modern p-3 mb-4">
     <div class="row g-2 align-items-center">
         <div class="col-md-7">
             <div class="input-group">
                 <span class="input-group-text bg-light border-end-0"><i class="fas fa-search text-muted"></i></span>
-                <input type="text" id="policySearchInput" class="form-control border-start-0" placeholder="Search all 50 policies (e.g., WPC, EVV, HIPAA, gifts, incident, controlled, 7-year)...">
+                <input type="text" id="policySearchInput" class="form-control border-start-0" placeholder="Search all <?= $totalPolicies; ?> policies (e.g., EVV, Therap, HCBS, WPC, HIPAA, gifts, incident, 7-year)...">
             </div>
         </div>
         <div class="col-md-5 text-md-end small text-muted">
-            Showing <strong id="policyMatchCount">50</strong> of 50 official agency policies (Parts 1–5)
+            Showing <strong id="policyMatchCount"><?= $totalPolicies; ?></strong> of <?= $totalPolicies; ?> official agency policies (Parts 1–5)
         </div>
     </div>
 </div>
@@ -147,13 +172,21 @@ include __DIR__ . '/includes/sidebar.php';
                 <div class="accordion-body p-0">
                     <div class="list-group list-group-flush">
                         <?php foreach ($part['policies'] as $pol): ?>
-                            <div class="list-group-item px-4 py-3 policy-item" data-search="<?= e(strtolower('policy ' . $pol['num'] . ' ' . $pol['title'] . ' ' . $pol['summary'])); ?>">
+                            <div class="list-group-item px-4 py-3 policy-item" data-search="<?= e(strtolower('policy ' . $pol['num'] . ' ' . ($pol['code'] ?? '') . ' ' . $pol['title'] . ' ' . $pol['summary'])); ?>">
                                 <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                     <div class="fw-bold text-dark">
                                         <span class="text-teal me-1">Policy <?= (int)$pol['num']; ?>:</span>
                                         <?= e($pol['title']); ?>
+                                        <?php if (!empty($pol['is_new'])): ?>
+                                            <span class="badge bg-primary ms-1" style="font-size: 0.66rem;">NEW</span>
+                                        <?php endif; ?>
                                     </div>
-                                    <span class="badge bg-light text-secondary border flex-shrink-0">Page <?= (int)$pol['page']; ?></span>
+                                    <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                                        <?php if (!empty($pol['code']) && strpos($pol['code'], 'CTFH-') === 0): ?>
+                                            <span class="badge bg-light text-dark border" style="font-size: 0.68rem;"><?= e($pol['code']); ?></span>
+                                        <?php endif; ?>
+                                        <span class="badge bg-light text-secondary border">Page <?= (int)$pol['page']; ?></span>
+                                    </div>
                                 </div>
                                 <p class="small text-secondary mb-0" style="line-height: 1.55;"><?= e($pol['summary']); ?></p>
                             </div>
@@ -170,7 +203,7 @@ include __DIR__ . '/includes/sidebar.php';
     <div class="card-modern p-4 border-2" style="border-color: #0d9488 !important;">
         <h3 class="h5 fw-bold text-dark mb-2"><i class="fas fa-signature text-teal me-2"></i>Accept &amp; Agree to Policies and Procedures</h3>
         <p class="small text-muted mb-3">
-            By signing below, I confirm that I have reviewed the Care That Feels Like Home Policies and Procedures Manual (Version <?= e($catalog['version']); ?>), understand that I may download the full 165-page PDF for ongoing reference, and agree to follow all 50 agency policies, North Dakota Medicaid/QSP rules, and HIPAA confidentiality standards.
+            By signing below, I confirm that I have reviewed the Care That Feels Like Home Policies and Procedures Manual (<?= e($catalog['version_label']); ?>), understand that I may download the full <?= $totalPages; ?>-page PDF for ongoing reference, and agree to follow all <?= $totalPolicies; ?> agency policies, North Dakota Medicaid/QSP/EVV rules, and HIPAA confidentiality standards.
         </p>
 
         <form method="POST">

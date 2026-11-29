@@ -8,7 +8,8 @@ $isStaff   = ($portalUser['user_type'] === 'caregiver');
 $pageTitle = $isStaff ? 'Staff Portal Dashboard' : 'Client Portal Dashboard';
 
 // Load user-specific stats
-$policyAcc = $isStaff ? portal_get_policy_acceptance($dbConnection, $portalUser['user_id'], '1.0') : null;
+$activePolicyVer = portal_current_policy_version();
+$policyAcc       = $isStaff ? portal_get_policy_acceptance($dbConnection, $portalUser['user_id'], $activePolicyVer) : null;
 
 $latestAgreement = null;
 $myMarCount      = 0;
@@ -48,7 +49,7 @@ include __DIR__ . '/includes/sidebar.php';
             <h2 class="h4 fw-bold mb-1">Welcome, <?= e($portalUser['user_fullname']); ?></h2>
             <p class="mb-0 small opacity-75">
                 <?php if ($isStaff): ?>
-                    Your Policies &amp; Procedures (v1.0) acceptance is on file. You have full access to Compliance Agreements, Staff &amp; Participant File Forms, Daily MAR Charting, and the Medication Training Hub.
+                    Your Policies &amp; Procedures (v<?= e($activePolicyVer); ?> • 51 Policies) acceptance is on file. You have full access to Compliance Agreements, Staff &amp; Participant File Forms, Daily MAR Charting, and the Medication Training Hub.
                 <?php else: ?>
                     Welcome to your secure Care That Feels Like Home Client Portal. Complete and sign your admission, rights, consent, feedback, or incident forms digitally or upload signed PDFs.
                 <?php endif; ?>
@@ -131,14 +132,14 @@ include __DIR__ . '/includes/sidebar.php';
                     <div class="d-flex align-items-center gap-3 mb-2">
                         <div class="rounded-3 bg-teal-soft p-3"><i class="fas fa-id-card-clip fs-4"></i></div>
                         <div>
-                            <h3 class="h6 fw-bold mb-0">Staff Individual Personnel Forms</h3>
-                            <span class="small text-muted">35 Official Agency Forms (FORM 00.01 – FORM 12.01)</span>
+                            <h3 class="h6 fw-bold mb-0">Staff Individual Personnel &amp; EVV Forms</h3>
+                            <span class="small text-muted">38 Official Agency Forms (FORM 00.01–12.01 &amp; EVV-A/B/C)</span>
                         </div>
                     </div>
-                    <p class="small text-muted mb-3">Fill out timesheets, leave requests, EVV exceptions, credentials, HIPAA acknowledgments, or incident forms digitally—or upload signed PDF copies.</p>
+                    <p class="small text-muted mb-3">Fill out timesheets, leave requests, EVV daily checklists &amp; manual correction forms, credentials, HIPAA acknowledgments, or incident forms digitally—or upload signed PDF copies.</p>
                 </div>
                 <div>
-                    <a href="<?= PROOT; ?>portal/staff-forms" class="btn btn-teal btn-sm rounded-3">Open Staff Forms (35)</a>
+                    <a href="<?= PROOT; ?>portal/staff-forms" class="btn btn-teal btn-sm rounded-3">Open Staff Forms (38)</a>
                     <a href="<?= PROOT; ?>portal/document?doc=staff_forms&download=1" class="btn btn-outline-secondary btn-sm rounded-3 ms-1"><i class="fas fa-download me-1"></i>Blank Packet PDF</a>
                 </div>
             </div>

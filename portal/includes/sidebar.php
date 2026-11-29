@@ -1,15 +1,17 @@
 <?php
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 $isStaff     = ($portalUser['user_type'] === 'caregiver');
-$policyAcc   = $isStaff ? portal_get_policy_acceptance($dbConnection, $portalUser['user_id'], '1.0') : ['accepted_at' => 'client'];
+$curPolVer   = portal_current_policy_version();
+$policyAcc   = $isStaff ? portal_get_policy_acceptance($dbConnection, $portalUser['user_id'], $curPolVer) : ['accepted_at' => 'client'];
 $isLocked    = ($isStaff && !$policyAcc);
+$staffFormCnt = count(portal_staff_forms_catalog());
 
 $pageMeta = [
     'dashboard'            => ['title' => $isStaff ? 'Staff Portal Dashboard' : 'Client Portal Dashboard', 'sub' => 'Care That Feels Like Home — Secure Role-Based Workspace'],
-    'policies'             => ['title' => 'Policies & Procedures Manual', 'sub' => 'Mandatory Staff Review & Acceptance (Version 1.0 • 50 Agency Policies)'],
+    'policies'             => ['title' => 'Policies & Procedures Manual', 'sub' => 'Mandatory Staff Review & Acceptance (Version ' . $curPolVer . ' • 51 Agency Policies • 188 pp.)'],
     'compliance-agreement' => ['title' => 'Policy Acknowledgement & Compliance Agreement', 'sub' => 'CTFH-HR-FORM-001 • Employee Sections 1–6 & Management Sections 7–8'],
     'client-forms'         => ['title' => $isStaff ? 'Participant / Client File Forms (29 Forms)' : 'Client File Forms', 'sub' => $isStaff ? 'Complete digital participant forms, print official PDFs, or upload signed copies' : 'Complete admission, rights, consent, feedback, or incident forms securely'],
-    'staff-forms'          => ['title' => 'Staff Individual Personnel Forms (35 Forms)', 'sub' => 'Complete employee personnel forms online, print official PDFs, or upload signed copies'],
+    'staff-forms'          => ['title' => 'Staff Individual Personnel Forms (' . $staffFormCnt . ' Forms)', 'sub' => 'Complete employee personnel & EVV forms online, print official PDFs, or upload signed copies'],
     'mar'                  => ['title' => 'Daily Medication Charting (MAR) & Competency', 'sub' => 'CTFLH-MAR-01 • Scheduled Meds, PRN, Refusals/Exceptions & Audit-Trail Corrections'],
     'training'             => ['title' => 'Medication Training & Shared Resources Hub', 'sub' => 'NDCPD MOD-06 Study Guide, Full PDF & Staff Resource Sharing'],
 ];
@@ -52,7 +54,7 @@ $activeMeta = $pageMeta[$currentPage] ?? ['title' => 'Care Portal', 'sub' => 'Ca
             <div class="sidebar-section-label mt-2">Forms &amp; Charting</div>
             <a href="<?= PROOT; ?>portal/staff-forms" class="sidebar-link <?= $currentPage === 'staff-forms' ? 'active' : ''; ?> <?= $isLocked ? 'locked' : ''; ?>">
                 <span class="sidebar-link-left"><i class="fas fa-id-card-clip"></i><span>Staff File Forms</span></span>
-                <span class="badge bg-white bg-opacity-10 rounded-pill" style="font-size: 0.65rem;">35</span>
+                <span class="badge bg-white bg-opacity-10 rounded-pill" style="font-size: 0.65rem;"><?= $staffFormCnt; ?></span>
             </a>
 
             <a href="<?= PROOT; ?>portal/client-forms" class="sidebar-link <?= $currentPage === 'client-forms' ? 'active' : ''; ?> <?= $isLocked ? 'locked' : ''; ?>">

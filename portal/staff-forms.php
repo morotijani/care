@@ -6,7 +6,7 @@ $portalUser = portal_require_auth($dbConnection, ['caregiver']);
 portal_require_policy_acceptance($dbConnection, $portalUser);
 
 $availableForms = portal_staff_forms_catalog();
-$pageTitle      = 'Staff Individual Personnel Forms (35 Forms)';
+$pageTitle      = 'Staff Individual Personnel & EVV Forms (' . count($availableForms) . ' Forms)';
 $portalCategory = 'staff_file';
 $blankDocKey    = 'staff_forms';
 $pageRoute      = 'portal/staff-forms';

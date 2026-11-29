@@ -93,17 +93,18 @@ if ($search !== '') {
     $params[] = $like; $params[] = $like; $params[] = $like;
 }
 
+$activePolicyVer = portal_current_policy_version();
 $sql = "
     SELECT u.*,
            pa.accepted_at AS policy_accepted_at,
            pa.policy_version AS policy_version
     FROM care_users u
-    LEFT JOIN care_portal_policy_acceptances pa ON pa.user_id = u.user_id AND pa.policy_version = '1.0'
+    LEFT JOIN care_portal_policy_acceptances pa ON pa.user_id = u.user_id AND pa.policy_version = ?
     WHERE " . implode(' AND ', $where) . "
     ORDER BY FIELD(u.user_status, 'pending', 'active', 'inactive'), u.created_at DESC
 ";
 $st = $dbConnection->prepare($sql);
-$st->execute($params);
+$st->execute(array_merge([$activePolicyVer], $params));
 $users = $st->fetchAll(PDO::FETCH_ASSOC);
 
 include __DIR__ . '/includes/header.php';
@@ -118,7 +119,7 @@ include __DIR__ . '/includes/sidebar.php';
         <div class="col-lg-8">
             <h2 class="h5 fw-bold mb-1">Staff &amp; Client Portal Accounts</h2>
             <p class="small text-muted mb-0">
-                Approve self-registered Staff/Client accounts, create active logins directly, reset passwords, track Policies &amp; Procedures v1.0 acceptance, or revoke access immediately per Policy 13.
+                Approve self-registered Staff/Client accounts, create active logins directly, reset passwords, track Policies &amp; Procedures v<?= e($activePolicyVer); ?> acceptance, or revoke access immediately per Policy 13.
             </p>
         </div>
         <div class="col-lg-4 text-lg-end d-flex flex-wrap justify-content-lg-end gap-2">
@@ -165,7 +166,7 @@ include __DIR__ . '/includes/sidebar.php';
                     <th>Account Holder</th>
                     <th>Role</th>
                     <th>Status</th>
-                    <th>Policies v1.0</th>
+                    <th>Policies v<?= e($activePolicyVer); ?></th>
                     <th>Created</th>
                     <th class="text-end">Access Actions</th>
                 </tr>

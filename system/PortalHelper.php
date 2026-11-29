@@ -504,10 +504,11 @@ function portal_require_auth(\PDO $db, array $allowedRoles = ['caregiver', 'clie
 }
 
 /**
- * Check if a staff user has accepted Policies & Procedures Manual v1.0
+ * Check if a staff user has accepted the active Policies & Procedures Manual version
  */
-function portal_get_policy_acceptance(\PDO $db, string $userId, string $version = '1.0'): ?array
+function portal_get_policy_acceptance(\PDO $db, string $userId, ?string $version = null): ?array
 {
+    $version = $version ?? portal_current_policy_version();
     $stmt = $db->prepare("
         SELECT * FROM care_portal_policy_acceptances
         WHERE user_id = ? AND policy_version = ?
@@ -526,9 +527,10 @@ function portal_require_policy_acceptance(\PDO $db, array $user): void
     if ($user['user_type'] !== 'caregiver') {
         return;
     }
-    $accepted = portal_get_policy_acceptance($db, $user['user_id'], '1.0');
+    $curVer   = portal_current_policy_version();
+    $accepted = portal_get_policy_acceptance($db, $user['user_id'], $curVer);
     if (!$accepted) {
-        $_SESSION['flash_error'] = 'Please read and accept the Policies & Procedures Manual (v1.0) first to unlock the Staff Portal.';
+        $_SESSION['flash_error'] = 'Please review and accept the updated Policies & Procedures Manual (v' . $curVer . ') to unlock the Staff Portal.';
         redirect(PROOT . 'portal/policies');
     }
 }
