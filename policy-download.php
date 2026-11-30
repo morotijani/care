@@ -18,14 +18,18 @@ if (!is_file($filePath) || !is_readable($filePath)) {
 
 $isInline    = (isset($_GET['inline']) && $_GET['inline'] === '1');
 $disposition = $isInline ? 'inline' : 'attachment';
-$downloadAs  = 'CTFLH-Policies-and-Procedures-Manual-Nov-2026.pdf';
+$downloadAs  = 'CTFLH-Policies-and-Procedures-Manual-Signed-Nov-2026.pdf';
+$mtime       = (int)filemtime($filePath);
+$etag        = '"' . md5($filePath . '|' . $mtime . '|' . filesize($filePath)) . '"';
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('Content-Type: application/pdf');
 header('Content-Length: ' . filesize($filePath));
 header('Content-Disposition: ' . $disposition . '; filename="' . $downloadAs . '"');
-header('Cache-Control: public, max-age=3600');
+header('ETag: ' . $etag);
+header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $mtime) . ' GMT');
+header('Cache-Control: no-cache, must-revalidate');
 
 readfile($filePath);
 exit;

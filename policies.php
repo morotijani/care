@@ -35,10 +35,13 @@ include "system/inc/nav.php";
                 </div>
                 <div class="col-lg-4">
                     <div class="ct-hero-card">
-                        <div class="small text-uppercase fw-bold mb-2" style="color: #5eead4; letter-spacing: 0.08em;">Official Agency Edition</div>
+                        <div class="small text-uppercase fw-bold mb-2" style="color: #5eead4; letter-spacing: 0.08em;">Officially Approved &amp; Signed</div>
                         <div class="fw-bold fs-5 mb-1">November 2026 Edition</div>
-                        <div class="small mb-3" style="color: #cbd5e1;">
+                        <div class="small mb-2" style="color: #cbd5e1;">
                             <?= $totalPolicies; ?> Policies &bull; <?= $totalPages; ?> Pages &bull; Incl. Policy 51 (EVV) &amp; Appendices A–C
+                        </div>
+                        <div class="small mb-3" style="color: #99f6e4; font-size: 0.78rem;">
+                            <i class="fas fa-check-double me-1"></i>Signed <?= e($catalog['approved_date']); ?> by <?= e($catalog['administrator']); ?> &amp; <?= e($catalog['compliance_lead']); ?>
                         </div>
                         <div class="d-grid gap-2">
                             <a href="<?= PROOT; ?>policy-download" class="btn btn-primary">

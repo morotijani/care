@@ -100,9 +100,12 @@ include __DIR__ . '/includes/sidebar.php';
             <h2 class="h5 fw-bold mb-1">Care That Feels Like Home — Policies and Procedures Manual</h2>
             <p class="small text-muted mb-1">
                 Effective: <strong><?= e($catalog['effective_date']); ?></strong> &nbsp;|&nbsp;
+                Signed &amp; Approved: <strong><?= e($catalog['approved_date']); ?></strong> &nbsp;|&nbsp;
                 Scheduled Review: <strong><?= e($catalog['review_date']); ?></strong> &nbsp;|&nbsp;
-                Administrator: <strong><?= e($catalog['administrator']); ?></strong> &nbsp;|&nbsp;
                 <?= $totalPolicies; ?> Policies (<?= $totalPages; ?> Pages)
+            </p>
+            <p class="small text-muted mb-1">
+                <i class="fas fa-signature text-teal me-1"></i>Approved by Administrator <strong><?= e($catalog['administrator']); ?></strong> &amp; Compliance <strong><?= e($catalog['compliance_lead']); ?></strong> (p. 188)
             </p>
             <p class="small text-muted mb-0">
                 <i class="fas fa-location-dot text-teal me-1"></i><?= e($catalog['address']); ?> &nbsp;&bull;&nbsp;

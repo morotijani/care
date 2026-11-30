@@ -21,10 +21,10 @@ function portal_official_documents(): array
     return [
         'policies' => [
             'filename'    => 'CTFLH - POLICIES AND PROCEDURES.pdf',
-            'title'       => 'CTFLH Policies and Procedures Manual (Updated Nov 2026 • 51 Policies)',
+            'title'       => 'CTFLH Policies and Procedures Manual (Approved & Signed • 51 Policies)',
             'short_title' => 'Policies & Procedures Manual',
             'pages'       => 188,
-            'ref_code'    => 'Provider ID 1496785 • Eff. Nov 23, 2026 • 51 Policies + EVV Appendices',
+            'ref_code'    => 'Provider ID 1496785 • Signed Nov 26, 2026 • 51 Policies + EVV Appendices',
             'roles'       => ['caregiver', 'admin'],
         ],
         'compliance_agreement' => [
@@ -77,16 +77,17 @@ function portal_policies_manual_catalog(): array
 {
     return [
         'version'          => portal_current_policy_version(),
-        'version_label'    => 'Version 1.1 (Updated Nov 2026 • 51 Policies)',
+        'version_label'    => 'Version 1.1 (Signed & Approved Nov 26, 2026 • 51 Policies)',
         'pages'            => 188,
         'provider_id'      => '1496785',
         'address'          => '311 E Thayer #122, Bismarck, ND, United States, 58501',
         'phone'            => '701-934-4903',
         'email'            => 'info@carethatfeelslikehome.com',
         'effective_date'   => 'November 23, 2026',
+        'approved_date'    => 'November 26, 2026',
         'review_date'      => 'December 22, 2027',
         'administrator'    => 'Abdul Rahman Dauda',
-        'compliance_lead'  => 'Director of Compliance / Compliance Officer',
+        'compliance_lead'  => 'Dr. Adeyinka Adejugbe',
         'parts' => [
             [
                 'part'     => 'Part 1',
